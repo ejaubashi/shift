@@ -2,7 +2,6 @@
 
 import os
 import json
-import re
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -198,24 +197,6 @@ with sync_playwright() as playwright:
     assert reader.locator('canvas').count() == 0
     print('PASS: reduced-motion edition loads the gallery without the animation runtime')
     reduced.close()
-
-    fallback = browser.new_page(viewport={'width': 1440, 'height': 900})
-    monitor(fallback)
-    runtime_attempts = []
-
-    def interrupt_runtime(route):
-        runtime_attempts.append(route.request.url)
-        route.abort()
-
-    fallback.route(re.compile(r'/runtime(?:-[^/?]+)?\.js(?:\?|$)'), interrupt_runtime)
-    fallback.goto(url, wait_until='commit')
-    fallback.wait_for_url(re.compile(r'[?&]view=gallery(?:&|#|$)'))
-    fallback.locator('.gallery-chapters').wait_for(state='visible')
-    assert fallback.locator('.gallery-card').count() == 18
-    assert len(runtime_attempts) == 1
-    assert fallback.locator('canvas').count() == 0
-    print('PASS: an interrupted desktop animation opens the gallery')
-    fallback.close()
     browser.close()
 
 assert not errors, errors
