@@ -9,7 +9,6 @@ The reference site's public browser runtime, styles, typography, and media are r
 Requires Node.js 20.19+ or 22.12+; validated with Node.js 24.
 
 ```sh
-cd /workspace/t005
 npm ci
 npm run dev
 ```
@@ -23,11 +22,11 @@ npm run build
 npm run preview
 ```
 
-By default the build runs at the server root. For a subdirectory, set `PAGES_BASE_PATH`, for example `PAGES_BASE_PATH=/t005/ npm run build`. The Vite integration adjusts the reference runtime's media paths without modifying the reference source. The local trailer accounts for approximately 30 MB of the build; it is loaded on demand.
+By default the build runs at the server root. For a subdirectory, set `PAGES_BASE_PATH`, for example `PAGES_BASE_PATH=/shift/ npm run build`. The Vite integration adjusts the reference runtime's media paths without modifying the reference source. The local trailer accounts for approximately 30 MB of the build and loads on demand.
 
 ## GitHub Pages
 
-The workflow in `.github/workflows/pages.yml` builds and deploys pushes to `main`. In the repository's Settings → Pages, select **GitHub Actions** as the source. The project URL is `https://ejaubashi.github.io/t005/` once the deployment succeeds. The workflow can also be started manually from the Actions tab.
+The workflow in `.github/workflows/pages.yml` builds and deploys pushes to `main`. In the repository's Settings → Pages, select **GitHub Actions** as the source. The project URL is `https://ejaubashi.github.io/shift/`. The workflow can also be started manually from the Actions tab.
 
 ## Project layout
 
@@ -45,7 +44,7 @@ Keep local overrides outside `src/reference/` so the reference snapshot remains 
 
 ## Viewport behavior
 
-Full animation runs at widths of 1200 px and above with a fine pointer. Phones, smaller screens, and reduced-motion users get an accessible gallery of all 18 chapters with local images, chapter navigation, and a native trailer player. The large animation runtime is not loaded in the gallery. Changing between those modes reloads the page to dispose of the previous renderer and scroll pins cleanly.
+Full animation runs at widths of 1200 px and above with a fine pointer and WebGL. Phones, smaller screens, and reduced-motion users get a gallery of all 18 chapters with local images, chapter navigation, and a native trailer player. Choose **Open gallery** during startup to skip the animation. The site also opens the gallery automatically if WebGL is unavailable or the animation fails to start. Changing modes reloads the page to dispose of the previous renderer and scroll pins.
 
 ## Interaction upgrades
 
